@@ -10,11 +10,12 @@ from . import compactados, heuristicas, regras_yara
 
 TAMANHO_BLOCO = 64 * 1024
 
-# Caches de gerenciadores de pacotes (Go, pip, uv, Cargo, npm): cheios de scripts
+# Caches de gerenciadores de pacotes (Go, pip, uv, Cargo, npm; no Cargo, também as
+# dependências que vêm direto de um repositório git): cheios de scripts
 # de programador que fazem `curl | sh` e afins. Ali só vale ameaça reconhecida
 # (hash, assinatura do ClamAV, regra YARA forte); suspeita fica de fora.
 CACHES_DE_PACOTES = ("/go/pkg/mod/", "/.cache/pip/", "/.cache/uv/",
-                     "/.cargo/registry/", "/.npm/_cacache/")
+                     "/.cargo/registry/", "/.cargo/git/", "/.npm/_cacache/")
 
 # Caches de navegador (Chrome, Brave, Electron, Firefox): cópias automáticas de
 # páginas, com JavaScript grande que regras genéricas (HTML smuggling, OOXML)

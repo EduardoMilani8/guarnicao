@@ -129,7 +129,7 @@ de uma completa com 25 alarmes falsos):
 - Os palpites do ClamAV (`Heuristics.*`, como um zip malformado de propósito em
   testes de biblioteca) contam como **suspeito**, não como ameaça.
 - Nos caches de pacotes de programador (`~/go/pkg/mod`, `~/.cache/pip`,
-  `~/.cache/uv`, `~/.cargo/registry`, `~/.npm/_cacache`) só aparece ameaça
+  `~/.cache/uv`, `~/.cargo/registry`, `~/.cargo/git`, `~/.npm/_cacache`) só aparece ameaça
   reconhecida (hash, assinatura do ClamAV ou regra YARA forte). Scripts que fazem
   `curl | sh` ou usam base64 são comuns ali e deixam de aparecer como suspeitos.
 - O mesmo vale para os caches de navegador (Chrome, Brave, Firefox e apps Electron,

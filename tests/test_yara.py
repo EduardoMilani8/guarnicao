@@ -209,7 +209,8 @@ def test_minerador_com_nome_de_regra_continua_ameaca(tmp_path, yara):
 
 @pytest.mark.parametrize("pasta", ["go/pkg/mod/exemplo.com/lib@v1.0.0/scripts",
                                    ".cache/pip/wheels/2f", ".cache/uv/archive-v0/x",
-                                   ".cargo/registry/src/x", ".npm/_cacache/x"])
+                                   ".cargo/registry/src/x", ".cargo/git/checkouts/anchor-3eeed4e738e6d335/0856c92/avm",
+                                   ".npm/_cacache/x"])
 def test_script_de_programador_no_cache_de_pacotes_nao_e_suspeito(tmp_path, yara, pasta):
     (tmp_path / pasta).mkdir(parents=True)
     r = analisar(tmp_path / pasta, "install.sh", CURL_SH, yara)
